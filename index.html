@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changhui Wu · Homepage moved</title>
+  <link rel="canonical" href="https://changhuisjtu.github.io/">
+  <noscript><meta http-equiv="refresh" content="0; url=https://changhuisjtu.github.io/"></noscript>
+</head>
+<body>
+  <main>
+    <p>Changhui Wu's academic homepage has moved to
+      <a id="homepage" href="https://changhuisjtu.github.io/">changhuisjtu.github.io</a>.
+    </p>
+  </main>
+  <script>
+    const destination = new URL("https://changhuisjtu.github.io/");
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    document.getElementById("homepage").href = destination.href;
+    window.location.replace(destination.href);
+  </script>
+</body>
+</html>
