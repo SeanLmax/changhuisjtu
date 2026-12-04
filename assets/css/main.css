@@ -1,0 +1,61 @@
+/* AcademicPages / Minimal Mistakes masthead, author sidebar and single-page layout,
+   adapted from the SeanLmax academic homepage. See LICENSE. */
+:root {
+  color-scheme: light;
+  --ink: #232f36;
+  --muted: #53636a;
+  --link: #145769;
+  --line: #d8e0e1;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1rem/1.67 var(--sans); }
+a { color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; background: #fff; padding: .4rem 1rem; }
+.skip:focus { top: .5rem; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead__inner-wrap, #main { width: min(100% - 4rem, 68rem); margin-inline: auto; }
+.masthead__inner-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 4.3rem; }
+.home-link { color: var(--ink); font-weight: 650; text-decoration: none; }
+.masthead__menu { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.1rem); }
+.masthead__menu a { color: var(--muted); font-size: .9rem; font-weight: 550; text-decoration: none; }
+.masthead__menu a:hover { color: var(--link); text-decoration: underline; }
+#main { display: grid; grid-template-columns: minmax(13rem, 16rem) minmax(0, 43rem); gap: clamp(2.75rem, 7.7vw, 7.5rem); padding-block: 4rem 4.6rem; }
+.sidebar { align-self: start; }
+.author__avatar { width: 8.5rem; height: 8.5rem; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }
+.author__name { margin: 0 0 1.4rem; font: 600 clamp(2.25rem, 3.55vw, 3.3rem)/1.05 var(--serif); letter-spacing: -.055em; }
+.author__affiliation { font-size: .92rem; color: var(--muted); }
+.author__affiliation span, .author__affiliation strong { display: block; }
+.author__affiliation strong { font-weight: 600; color: var(--ink); }
+.author__email { display: inline-block; margin-top: 1.25rem; font-size: .92rem; overflow-wrap: anywhere; }
+.cv-link { display: table; margin-top: 1.3rem; padding: .42rem .95rem; border: 1px solid #a8bcc2; border-radius: .25rem; color: var(--link); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.cv-link:hover { background: #f0f5f5; text-decoration: none; }
+.cv-link small { font-size: .68rem; font-weight: 500; margin-left: .24rem; }
+.author__urls { padding-left: 0; list-style: none; font-size: .9rem; }
+.page { min-width: 0; }
+.page__content h2 { margin: 2.4rem 0 1rem; border-bottom: 1px solid var(--line); padding-bottom: .48rem; font: 600 1.82rem/1.2 var(--serif); letter-spacing: -.03em; }
+.page__content h2:first-child { margin-top: 0; }
+.page__content h3 { margin: 1.2rem 0 .38rem; font-size: 1.06rem; line-height: 1.43; }
+.page__content p { margin: 0 0 .82rem; }
+.page__content strong { font-weight: 650; }
+.page__content .paper-title { margin-top: .15rem; font: 600 1.45rem/1.28 var(--serif); letter-spacing: -.017em; }
+.paper-title a { text-decoration: none; }
+.paper-title a:hover { text-decoration: underline; }
+.page__content .paper-authors { margin: .65rem 0 .2rem; font-size: .94rem; }
+.page__content .paper-venue { color: var(--muted); font-size: .92rem; margin-bottom: .7rem; }
+.contribution { margin-left: .55rem; }
+sup { font-size: .7em; line-height: 0; }
+@media (max-width: 48rem) {
+  .masthead__inner-wrap, #main { width: min(100% - 2.5rem, 40rem); }
+  .masthead__inner-wrap { min-height: 3.4rem; flex-wrap: wrap; gap: .25rem 1rem; padding-block: .55rem; }
+  .masthead__menu { gap: .85rem; }
+  #main { display: block; padding-block: 2rem 3rem; }
+  .sidebar { border-bottom: 1px solid var(--line); padding-bottom: 1.65rem; margin-bottom: 1.75rem; }
+  .author__name { margin-bottom: .65rem; }
+  .author__email, .cv-link { margin-top: .8rem; }
+  .page__content h2 { margin-top: 1.85rem; }
+}

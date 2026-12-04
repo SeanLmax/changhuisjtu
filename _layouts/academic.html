@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }} · Academic Homepage</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead__inner-wrap">
+      <a class="home-link" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="masthead__menu" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#publication">Publication</a>
+        <a href="#projects">Projects</a>
+        <a href="{{ site.author.cv | relative_url }}">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <aside class="sidebar" aria-label="Author profile">
+      {% if site.author.photo %}
+        <img class="author__avatar" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name | escape }}">
+      {% endif %}
+      <h1 class="author__name">{{ site.author.name | escape }}</h1>
+      <div class="author__affiliation">
+        <strong>{{ site.author.institution | escape }}</strong>
+        <span>{{ site.author.department | escape }}</span>
+        <span>{{ site.author.city | escape }}</span>
+      </div>
+      <a class="author__email" href="mailto:{{ site.author.email | escape }}">{{ site.author.email | escape }}</a>
+      <a class="cv-link" href="{{ site.author.cv | relative_url }}">Download CV <small>PDF</small></a>
+      {% if site.author.scholar or site.author.orcid or site.author.github %}
+        <ul class="author__urls">
+          {% if site.author.scholar %}<li><a href="{{ site.author.scholar | escape }}">Google Scholar</a></li>{% endif %}
+          {% if site.author.orcid %}<li><a href="{{ site.author.orcid | escape }}">ORCID</a></li>{% endif %}
+          {% if site.author.github %}<li><a href="{{ site.author.github | escape }}">GitHub</a></li>{% endif %}
+        </ul>
+      {% endif %}
+    </aside>
+    <article id="content" class="page">
+      <div class="page__inner-wrap">
+        <div class="page__content">
+          {{ content }}
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
